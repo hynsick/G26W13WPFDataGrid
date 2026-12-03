@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace G26W13WPFDataGrid;
 
-public partial class GundamViewModel : ObservableObject
+public partial class GundamViewModel(Func<Gundam?> showDialog) : ObservableObject
 {
     [ObservableProperty]
     private ObservableCollection<Gundam> _gundams =
@@ -13,6 +13,16 @@ public partial class GundamViewModel : ObservableObject
         new("자쿠 II", "MS-06", "지온군")
     ];
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(SelectedImagePath))]
+    private Gundam? _selectedMS;
+
+    public string? SelectedImagePath =>
+        SelectedMS is null ? null : $"Images/{SelectedMS.Model}.jpg";
+
     [RelayCommand]
-    private void Add() => Gundams.Add(new("건탱크", "RX-75-4", "연방군"));
+    private void Add()
+    {
+        if (showDialog() is { } item) Gundams.Add(item);
+    }
 }
