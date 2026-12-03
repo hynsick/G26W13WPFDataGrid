@@ -10,6 +10,7 @@ public partial class MainWindow : Window
         new("자쿠 II", "MS-06", "지온군")
     ];
 
+
     public MainWindow()
     {
         InitializeComponent();
